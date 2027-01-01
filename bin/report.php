@@ -86,12 +86,14 @@ $groups = array_filter($groups);
 // Chart -----------------------------------------------------------------------
 $changed = array_filter($rows, fn(array $row): bool => $verdict($row) !== 'same');
 uasort($changed, fn(array $a, array $b): int => $a['ratio'] <=> $b['ratio']);
-$svg = (function () use ($changed, $base, $compare): string {
+$svg = (function () use ($changed, $base, $compare, $duration, $size): string {
     $line = 22;
     $top = 78;
     $left = 430;
-    $width = 960;
-    $plot = $width - $left - 70;
+    $width = 1270;
+    // Right edges of the value columns: time before/after, memory before/after
+    $columns = [1010, 1090, 1180, 1260];
+    $plot = 960 - $left - 70;
     $height = $top + count($changed) * $line + 20;
     $logs = array_map(fn(array $row): float => log($row['ratio'], 2), $changed);
     $min = min(-1, floor(min($logs ?: [0])));
@@ -118,6 +120,9 @@ $svg = (function () use ($changed, $base, $compare): string {
         $label = $tick === 0 ? 'same' : ($tick < 0 ? '1/' . 2 ** -$tick . ' time' : 2 ** $tick . '× time');
         $out .= sprintf('<line class="%s" x1="%3$.1f" x2="%3$.1f" y1="%2$d" y2="%4$d"/><text class="muted mid" x="%3$.1f" y="%5$d">%6$s</text>' . "\n", $tick === 0 ? 'zero' : 'grid', $top - 6, $x($tick), $height - 12, $top - 12, $label);
     }
+    foreach (["{$base} time", "{$compare} time", "{$base} mem.", "{$compare} mem."] as $key => $heading) {
+        $out .= sprintf('<text class="muted end" x="%d" y="%d">%s</text>' . "\n", $columns[$key], $top - 12, $text($heading));
+    }
     $y = $top;
     foreach ($changed as $row) {
         $from = $x(0);
@@ -138,6 +143,10 @@ $svg = (function () use ($changed, $base, $compare): string {
             $y + 11,
             sprintf('%+.0f %%', ($row['ratio'] - 1) * 100),
         );
+        $values = [$duration($row['base']), $duration($row['compare']), $size($row['memory'][0]), $size($row['memory'][1])];
+        foreach ($values as $key => $value) {
+            $out .= sprintf('<text class="end" x="%d" y="%d">%s</text>' . "\n", $columns[$key], $y + 11, $value);
+        }
         $y += $line;
     }
 

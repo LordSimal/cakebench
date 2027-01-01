@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 1572" role="img" aria-label="Time per operation in 6.x relative to 5.x">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1270 1572" role="img" aria-label="Time per operation in 6.x relative to 5.x">
 <style>
 text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #191919 }
 .title { font-size: 16px; font-weight: 600 } .muted { fill: #666666 } .end { text-anchor: end } .mid { text-anchor: middle }
@@ -8,7 +8,7 @@ text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #19191
   .faster { fill: #338ced } .slower { fill: #eb6263 }
 }
 </style>
-<rect class="bg" width="960" height="1572"/>
+<rect class="bg" width="1270" height="1572"/>
 <text class="title" x="16" y="26">Measurable time differences, 6.x relative to 5.x</text>
 <text class="muted" x="16" y="46">Logarithmic scale. Bars to the left: 6.x is faster, to the right: slower. Subjects without a measurable difference are left out.</text>
 <line class="grid" x1="460.0" x2="460.0" y1="72" y2="1560"/><text class="muted mid" x="460.0" y="66">1/64 time</text>
@@ -19,71 +19,343 @@ text { font: 12px system-ui, -apple-system, "Segoe UI", sans-serif; fill: #19191
 <line class="grid" x1="767.1" x2="767.1" y1="72" y2="1560"/><text class="muted mid" x="767.1" y="66">1/2 time</text>
 <line class="zero" x1="828.6" x2="828.6" y1="72" y2="1560"/><text class="muted mid" x="828.6" y="66">same</text>
 <line class="grid" x1="890.0" x2="890.0" y1="72" y2="1560"/><text class="muted mid" x="890.0" y="66">2× time</text>
+<text class="muted end" x="1010" y="66">5.x time</text>
+<text class="muted end" x="1090" y="66">6.x time</text>
+<text class="muted end" x="1180" y="66">5.x mem.</text>
+<text class="muted end" x="1260" y="66">6.x mem.</text>
 <text class="end" x="430" y="89">get() service, 100 other definitions<tspan class="muted"> · Container</tspan></text><rect class="faster" x="503.2" y="78" width="325.4" height="14" rx="2"/><text class="muted end" x="498.2" y="89">-97 %</text>
+<text class="end" x="1010" y="89">35.3 µs</text>
+<text class="end" x="1090" y="89">895 ns</text>
+<text class="end" x="1180" y="89">1.1 KB</text>
+<text class="end" x="1260" y="89">808 B</text>
 <text class="end" x="430" y="111">get() shared service<tspan class="muted"> · Container</tspan></text><rect class="faster" x="725.0" y="100" width="103.6" height="14" rx="2"/><text class="muted end" x="720.0" y="111">-69 %</text>
+<text class="end" x="1010" y="111">822 ns</text>
+<text class="end" x="1090" y="111">256 ns</text>
+<text class="end" x="1180" y="111">824 B</text>
+<text class="end" x="1260" y="111">528 B</text>
 <text class="end" x="430" y="133">get() service with 2 dependencies<tspan class="muted"> · Container</tspan></text><rect class="faster" x="737.1" y="122" width="91.4" height="14" rx="2"/><text class="muted end" x="732.1" y="133">-64 %</text>
+<text class="end" x="1010" y="133">5.3 µs</text>
+<text class="end" x="1090" y="133">1.9 µs</text>
+<text class="end" x="1180" y="133">1.4 KB</text>
+<text class="end" x="1260" y="133">1.1 KB</text>
 <text class="end" x="430" y="155">Text::uuid() (v4 in 5.x, v7 in 6.x)<tspan class="muted"> · Utility</tspan></text><rect class="faster" x="743.6" y="144" width="84.9" height="14" rx="2"/><text class="muted end" x="738.6" y="155">-62 %</text>
+<text class="end" x="1010" y="155">1.6 µs</text>
+<text class="end" x="1090" y="155">613 ns</text>
+<text class="end" x="1180" y="155">320 B</text>
+<text class="end" x="1260" y="155">968 B</text>
 <text class="end" x="430" y="177">Validation: static checks<tspan class="muted"> · Validation</tspan></text><rect class="faster" x="759.3" y="166" width="69.2" height="14" rx="2"/><text class="muted end" x="754.3" y="177">-54 %</text>
+<text class="end" x="1010" y="177">5.0 µs</text>
+<text class="end" x="1090" y="177">2.3 µs</text>
+<text class="end" x="1180" y="177">14.7 KB</text>
+<text class="end" x="1260" y="177">14.7 KB</text>
 <text class="end" x="430" y="199">get() auto-wired class, cached instance<tspan class="muted"> · Container</tspan></text><rect class="faster" x="784.0" y="188" width="44.5" height="14" rx="2"/><text class="muted end" x="779.0" y="199">-40 %</text>
+<text class="end" x="1010" y="199">496 ns</text>
+<text class="end" x="1090" y="199">299 ns</text>
+<text class="end" x="1180" y="199">528 B</text>
+<text class="end" x="1260" y="199">528 B</text>
 <text class="end" x="430" y="221">create + register 3 services<tspan class="muted"> · Container</tspan></text><rect class="faster" x="798.8" y="210" width="29.7" height="14" rx="2"/><text class="muted end" x="793.8" y="221">-28 %</text>
+<text class="end" x="1010" y="221">1.9 µs</text>
+<text class="end" x="1090" y="221">1.4 µs</text>
+<text class="end" x="1180" y="221">2.6 KB</text>
+<text class="end" x="1260" y="221">2.1 KB</text>
 <text class="end" x="430" y="243">get() auto-wired class, new instance<tspan class="muted"> · Container</tspan></text><rect class="faster" x="800.4" y="232" width="28.2" height="14" rx="2"/><text class="muted end" x="795.4" y="243">-27 %</text>
+<text class="end" x="1010" y="243">4.3 µs</text>
+<text class="end" x="1090" y="243">3.2 µs</text>
+<text class="end" x="1180" y="243">3.1 KB</text>
+<text class="end" x="1260" y="243">3.3 KB</text>
 <text class="end" x="430" y="265">validate() valid data<tspan class="muted"> · Validation</tspan></text><rect class="faster" x="817.7" y="254" width="10.9" height="14" rx="2"/><text class="muted end" x="812.7" y="265">-12 %</text>
+<text class="end" x="1010" y="265">11.0 µs</text>
+<text class="end" x="1090" y="265">9.7 µs</text>
+<text class="end" x="1180" y="265">6.9 KB</text>
+<text class="end" x="1260" y="265">6.5 KB</text>
 <text class="end" x="430" y="287">validate() nested many, 10 rows<tspan class="muted"> · Validation</tspan></text><rect class="faster" x="817.7" y="276" width="10.9" height="14" rx="2"/><text class="muted end" x="812.7" y="287">-12 %</text>
+<text class="end" x="1010" y="287">113.9 µs</text>
+<text class="end" x="1090" y="287">101.1 µs</text>
+<text class="end" x="1180" y="287">9.5 KB</text>
+<text class="end" x="1260" y="287">9.0 KB</text>
 <text class="end" x="430" y="309">validate() all fields invalid<tspan class="muted"> · Validation</tspan></text><rect class="faster" x="817.8" y="298" width="10.8" height="14" rx="2"/><text class="muted end" x="812.8" y="309">-11 %</text>
+<text class="end" x="1010" y="309">11.0 µs</text>
+<text class="end" x="1090" y="309">9.7 µs</text>
+<text class="end" x="1180" y="309">8.9 KB</text>
+<text class="end" x="1260" y="309">8.5 KB</text>
 <text class="end" x="430" y="331">parse with 200 routes, last one matches<tspan class="muted"> · Routing</tspan></text><rect class="faster" x="820.5" y="320" width="8.0" height="14" rx="2"/><text class="muted end" x="815.5" y="331">-9 %</text>
+<text class="end" x="1010" y="331">82.8 µs</text>
+<text class="end" x="1090" y="331">75.7 µs</text>
+<text class="end" x="1180" y="331">4.2 KB</text>
+<text class="end" x="1260" y="331">4.6 KB</text>
 <text class="end" x="430" y="353">TableLocator: build 4 tables + associations<tspan class="muted"> · ORM</tspan></text><rect class="faster" x="822.6" y="342" width="6.0" height="14" rx="2"/><text class="muted end" x="817.6" y="353">-7 %</text>
+<text class="end" x="1010" y="353">22.2 µs</text>
+<text class="end" x="1090" y="353">20.6 µs</text>
+<text class="end" x="1180" y="353">18.0 KB</text>
+<text class="end" x="1260" y="353">16.1 KB</text>
 <text class="end" x="430" y="375">dispatch to 10 listener(s)<tspan class="muted"> · Event</tspan></text><rect class="faster" x="823.0" y="364" width="5.6" height="14" rx="2"/><text class="muted end" x="818.0" y="375">-6 %</text>
+<text class="end" x="1010" y="375">1.1 µs</text>
+<text class="end" x="1090" y="375">1.1 µs</text>
+<text class="end" x="1180" y="375">696 B</text>
+<text class="end" x="1260" y="375">696 B</text>
 <text class="end" x="430" y="397">Debugger::exportVar() nested array<tspan class="muted"> · Error</tspan></text><rect class="faster" x="823.0" y="386" width="5.6" height="14" rx="2"/><text class="muted end" x="818.0" y="397">-6 %</text>
+<text class="end" x="1010" y="397">8.2 µs</text>
+<text class="end" x="1090" y="397">7.7 µs</text>
+<text class="end" x="1180" y="397">7.4 KB</text>
+<text class="end" x="1260" y="397">7.4 KB</text>
 <text class="end" x="430" y="419">newEntity() with validation<tspan class="muted"> · ORM</tspan></text><rect class="faster" x="823.4" y="408" width="5.2" height="14" rx="2"/><text class="muted end" x="818.4" y="419">-6 %</text>
+<text class="end" x="1010" y="419">15.9 µs</text>
+<text class="end" x="1090" y="419">14.4 µs</text>
+<text class="end" x="1180" y="419">9.9 KB</text>
+<text class="end" x="1260" y="419">10.1 KB</text>
 <text class="end" x="430" y="441">ServerRequest: common accessors<tspan class="muted"> · Http</tspan></text><rect class="faster" x="825.5" y="430" width="3.1" height="14" rx="2"/><text class="muted end" x="820.5" y="441">-3 %</text>
+<text class="end" x="1010" y="441">750 ns</text>
+<text class="end" x="1090" y="441">726 ns</text>
+<text class="end" x="1180" y="441">640 B</text>
+<text class="end" x="1260" y="441">640 B</text>
 <text class="end" x="430" y="463">redirect()<tspan class="muted"> · Controller</tspan></text><rect class="faster" x="825.8" y="452" width="2.7" height="14" rx="2"/><text class="muted end" x="820.8" y="463">-3 %</text>
+<text class="end" x="1010" y="463">850 ns</text>
+<text class="end" x="1090" y="463">825 ns</text>
+<text class="end" x="1180" y="463">912 B</text>
+<text class="end" x="1260" y="463">912 B</text>
 <text class="end" x="430" y="485">Hash::flatten() + expand(), 50 rows<tspan class="muted"> · Utility</tspan></text><rect class="faster" x="826.0" y="474" width="2.5" height="14" rx="2"/><text class="muted end" x="821.0" y="485">-3 %</text>
+<text class="end" x="1010" y="485">50.4 µs</text>
+<text class="end" x="1090" y="485">48.8 µs</text>
+<text class="end" x="1180" y="485">89.8 KB</text>
+<text class="end" x="1260" y="485">89.8 KB</text>
 <text class="end" x="430" y="507">ServerRequestFactory::fromGlobals() GET<tspan class="muted"> · Http</tspan></text><rect class="faster" x="826.3" y="496" width="2.2" height="14" rx="2"/><text class="muted end" x="821.3" y="507">-2 %</text>
+<text class="end" x="1010" y="507">8.8 µs</text>
+<text class="end" x="1090" y="507">8.6 µs</text>
+<text class="end" x="1180" y="507">4.8 KB</text>
+<text class="end" x="1260" y="507">4.4 KB</text>
 <text class="end" x="430" y="529">App::className() + shortName()<tspan class="muted"> · Core</tspan></text><rect class="slower" x="828.6" y="518" width="1.8" height="14" rx="2"/><text class="muted" x="835.4" y="529">+2 %</text>
+<text class="end" x="1010" y="529">1.0 µs</text>
+<text class="end" x="1090" y="529">1.0 µs</text>
+<text class="end" x="1180" y="529">1.1 KB</text>
+<text class="end" x="1260" y="529">1.1 KB</text>
 <text class="end" x="430" y="551">QueryExpression: nested conditions to SQL<tspan class="muted"> · Database</tspan></text><rect class="slower" x="828.6" y="540" width="1.9" height="14" rx="2"/><text class="muted" x="835.5" y="551">+2 %</text>
+<text class="end" x="1010" y="551">4.9 µs</text>
+<text class="end" x="1090" y="551">5.1 µs</text>
+<text class="end" x="1180" y="551">8.8 KB</text>
+<text class="end" x="1260" y="551">8.8 KB</text>
 <text class="end" x="430" y="573">CommandRunner: run app command<tspan class="muted"> · Console</tspan></text><rect class="slower" x="828.6" y="562" width="2.0" height="14" rx="2"/><text class="muted" x="835.5" y="573">+2 %</text>
+<text class="end" x="1010" y="573">95.7 µs</text>
+<text class="end" x="1090" y="573">98.2 µs</text>
+<text class="end" x="1180" y="573">61.8 KB</text>
+<text class="end" x="1260" y="573">45.8 KB</text>
 <text class="end" x="430" y="595">entity: toArray() with nested entities<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="584" width="2.0" height="14" rx="2"/><text class="muted" x="835.6" y="595">+2 %</text>
+<text class="end" x="1010" y="595">13.5 µs</text>
+<text class="end" x="1090" y="595">13.9 µs</text>
+<text class="end" x="1180" y="595">21.1 KB</text>
+<text class="end" x="1260" y="595">22.8 KB</text>
 <text class="end" x="430" y="617">Cell: create + render<tspan class="muted"> · View</tspan></text><rect class="slower" x="828.6" y="606" width="2.0" height="14" rx="2"/><text class="muted" x="835.6" y="617">+2 %</text>
+<text class="end" x="1010" y="617">7.0 µs</text>
+<text class="end" x="1090" y="617">7.1 µs</text>
+<text class="end" x="1180" y="617">20.1 KB</text>
+<text class="end" x="1260" y="617">20.1 KB</text>
 <text class="end" x="430" y="639">Request: paginated HTML list (20 rows, 2 associations)<tspan class="muted"> · General</tspan></text><rect class="slower" x="828.6" y="628" width="2.1" height="14" rx="2"/><text class="muted" x="835.7" y="639">+2 %</text>
+<text class="end" x="1010" y="639">1.70 ms</text>
+<text class="end" x="1090" y="639">1.75 ms</text>
+<text class="end" x="1180" y="639">1.12 MB</text>
+<text class="end" x="1260" y="639">1.11 MB</text>
 <text class="end" x="430" y="661">Response: status, type, headers, body, cookie<tspan class="muted"> · Http</tspan></text><rect class="slower" x="828.6" y="650" width="2.2" height="14" rx="2"/><text class="muted" x="835.8" y="661">+3 %</text>
+<text class="end" x="1010" y="661">5.8 µs</text>
+<text class="end" x="1090" y="661">5.9 µs</text>
+<text class="end" x="1180" y="661">12.4 KB</text>
+<text class="end" x="1260" y="661">12.4 KB</text>
 <text class="end" x="430" y="683">SelectQuery with type casting, 100 rows<tspan class="muted"> · Database</tspan></text><rect class="slower" x="828.6" y="672" width="2.5" height="14" rx="2"/><text class="muted" x="836.0" y="683">+3 %</text>
+<text class="end" x="1010" y="683">109.1 µs</text>
+<text class="end" x="1090" y="683">111.6 µs</text>
+<text class="end" x="1180" y="683">120.6 KB</text>
+<text class="end" x="1260" y="683">120.6 KB</text>
 <text class="end" x="430" y="705">Message: build text + HTML body<tspan class="muted"> · Mailer</tspan></text><rect class="slower" x="828.6" y="694" width="2.6" height="14" rx="2"/><text class="muted" x="836.1" y="705">+3 %</text>
+<text class="end" x="1010" y="705">3.4 µs</text>
+<text class="end" x="1090" y="705">3.5 µs</text>
+<text class="end" x="1180" y="705">5.9 KB</text>
+<text class="end" x="1260" y="705">5.9 KB</text>
 <text class="end" x="430" y="727">write, FileLog<tspan class="muted"> · Log</tspan></text><rect class="slower" x="828.6" y="716" width="2.6" height="14" rx="2"/><text class="muted" x="836.2" y="727">+3 %</text>
+<text class="end" x="1010" y="727">4.3 µs</text>
+<text class="end" x="1090" y="727">4.5 µs</text>
+<text class="end" x="1180" y="727">1.5 KB</text>
+<text class="end" x="1260" y="727">1.5 KB</text>
 <text class="end" x="430" y="749">HtmlHelper: link, css, image, tag<tspan class="muted"> · View</tspan></text><rect class="slower" x="828.6" y="738" width="3.0" height="14" rx="2"/><text class="muted" x="836.6" y="749">+3 %</text>
+<text class="end" x="1010" y="749">8.0 µs</text>
+<text class="end" x="1090" y="749">8.3 µs</text>
+<text class="end" x="1180" y="749">4.5 KB</text>
+<text class="end" x="1260" y="749">4.5 KB</text>
 <text class="end" x="430" y="771">saveMany() + deleteMany(), 10 rows<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="760" width="3.0" height="14" rx="2"/><text class="muted" x="836.6" y="771">+3 %</text>
+<text class="end" x="1010" y="771">654.7 µs</text>
+<text class="end" x="1090" y="771">677.3 µs</text>
+<text class="end" x="1180" y="771">29.2 KB</text>
+<text class="end" x="1260" y="771">30.8 KB</text>
 <text class="end" x="430" y="793">Request: form POST, validate, save, redirect<tspan class="muted"> · General</tspan></text><rect class="slower" x="828.6" y="782" width="3.4" height="14" rx="2"/><text class="muted" x="836.9" y="793">+4 %</text>
+<text class="end" x="1010" y="793">1.16 ms</text>
+<text class="end" x="1090" y="793">1.21 ms</text>
+<text class="end" x="1180" y="793">940.1 KB</text>
+<text class="end" x="1260" y="793">904.6 KB</text>
 <text class="end" x="430" y="815">build + compile simple SELECT<tspan class="muted"> · Database</tspan></text><rect class="slower" x="828.6" y="804" width="3.4" height="14" rx="2"/><text class="muted" x="837.0" y="815">+4 %</text>
+<text class="end" x="1010" y="815">5.1 µs</text>
+<text class="end" x="1090" y="815">5.3 µs</text>
+<text class="end" x="1180" y="815">5.6 KB</text>
+<text class="end" x="1260" y="815">5.6 KB</text>
 <text class="end" x="430" y="837">construct controller + Flash component<tspan class="muted"> · Controller</tspan></text><rect class="slower" x="828.6" y="826" width="3.7" height="14" rx="2"/><text class="muted" x="837.2" y="837">+4 %</text>
+<text class="end" x="1010" y="837">4.0 µs</text>
+<text class="end" x="1090" y="837">4.2 µs</text>
+<text class="end" x="1180" y="837">9.2 KB</text>
+<text class="end" x="1260" y="837">9.3 KB</text>
 <text class="end" x="430" y="859">NumericPaginator: page 3, sorted<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="848" width="3.8" height="14" rx="2"/><text class="muted" x="837.4" y="859">+4 %</text>
+<text class="end" x="1010" y="859">183.9 µs</text>
+<text class="end" x="1090" y="859">191.9 µs</text>
+<text class="end" x="1180" y="859">71.7 KB</text>
+<text class="end" x="1260" y="859">75.7 KB</text>
 <text class="end" x="430" y="881">save() update existing (rules + events)<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="870" width="4.1" height="14" rx="2"/><text class="muted" x="837.7" y="881">+5 %</text>
+<text class="end" x="1010" y="881">34.5 µs</text>
+<text class="end" x="1090" y="881">36.0 µs</text>
+<text class="end" x="1180" y="881">15.0 KB</text>
+<text class="end" x="1260" y="881">15.0 KB</text>
 <text class="end" x="430" y="903">entity: error handling<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="892" width="4.5" height="14" rx="2"/><text class="muted" x="838.0" y="903">+5 %</text>
+<text class="end" x="1010" y="903">3.9 µs</text>
+<text class="end" x="1090" y="903">4.1 µs</text>
+<text class="end" x="1180" y="903">5.5 KB</text>
+<text class="end" x="1260" y="903">5.8 KB</text>
 <text class="end" x="430" y="925">BodyParserMiddleware: JSON body<tspan class="muted"> · Http</tspan></text><rect class="slower" x="828.6" y="914" width="4.7" height="14" rx="2"/><text class="muted" x="838.3" y="925">+5 %</text>
+<text class="end" x="1010" y="925">1.6 µs</text>
+<text class="end" x="1090" y="925">1.7 µs</text>
+<text class="end" x="1180" y="925">12.0 KB</text>
+<text class="end" x="1260" y="925">12.0 KB</text>
 <text class="end" x="430" y="947">render 404 page for exception<tspan class="muted"> · Error</tspan></text><rect class="slower" x="828.6" y="936" width="4.7" height="14" rx="2"/><text class="muted" x="838.3" y="947">+5 %</text>
+<text class="end" x="1010" y="947">88.5 µs</text>
+<text class="end" x="1090" y="947">92.6 µs</text>
+<text class="end" x="1180" y="947">59.6 KB</text>
+<text class="end" x="1260" y="947">60.2 KB</text>
 <text class="end" x="430" y="969">option parser: build + parse argv<tspan class="muted"> · Console</tspan></text><rect class="slower" x="828.6" y="958" width="5.2" height="14" rx="2"/><text class="muted" x="838.8" y="969">+6 %</text>
+<text class="end" x="1010" y="969">4.3 µs</text>
+<text class="end" x="1090" y="969">4.6 µs</text>
+<text class="end" x="1180" y="969">4.0 KB</text>
+<text class="end" x="1260" y="969">4.2 KB</text>
 <text class="end" x="430" y="991">In-process: full middleware stack + hello world action<tspan class="muted"> · General</tspan></text><rect class="slower" x="828.6" y="980" width="5.3" height="14" rx="2"/><text class="muted" x="838.8" y="991">+6 %</text>
+<text class="end" x="1010" y="991">98.7 µs</text>
+<text class="end" x="1090" y="991">104.1 µs</text>
+<text class="end" x="1180" y="991">24.6 KB</text>
+<text class="end" x="1260" y="991">24.4 KB</text>
 <text class="end" x="430" y="1013">Request: JSON API list (20 rows, 2 associations)<tspan class="muted"> · General</tspan></text><rect class="slower" x="828.6" y="1002" width="5.4" height="14" rx="2"/><text class="muted" x="839.0" y="1013">+6 %</text>
+<text class="end" x="1010" y="1013">1.42 ms</text>
+<text class="end" x="1090" y="1013">1.51 ms</text>
+<text class="end" x="1180" y="1013">1.07 MB</text>
+<text class="end" x="1260" y="1013">1.06 MB</text>
 <text class="end" x="430" y="1035">newEntity() with nested comments + tag ids<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1024" width="5.4" height="14" rx="2"/><text class="muted" x="839.0" y="1035">+6 %</text>
+<text class="end" x="1010" y="1035">72.6 µs</text>
+<text class="end" x="1090" y="1035">78.1 µs</text>
+<text class="end" x="1180" y="1035">29.2 KB</text>
+<text class="end" x="1260" y="1035">30.4 KB</text>
 <text class="end" x="430" y="1057">entity: set, dirty check, extract original<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="1046" width="5.9" height="14" rx="2"/><text class="muted" x="839.5" y="1057">+7 %</text>
+<text class="end" x="1010" y="1057">2.9 µs</text>
+<text class="end" x="1090" y="1057">3.1 µs</text>
+<text class="end" x="1180" y="1057">2.8 KB</text>
+<text class="end" x="1260" y="1057">3.4 KB</text>
 <text class="end" x="430" y="1079">Mailer: render template + deliver (Debug)<tspan class="muted"> · Mailer</tspan></text><rect class="slower" x="828.6" y="1068" width="6.0" height="14" rx="2"/><text class="muted" x="839.6" y="1079">+7 %</text>
+<text class="end" x="1010" y="1079">31.0 µs</text>
+<text class="end" x="1090" y="1079">33.5 µs</text>
+<text class="end" x="1180" y="1079">26.5 KB</text>
+<text class="end" x="1260" y="1079">27.0 KB</text>
 <text class="end" x="430" y="1101">parse fallback route<tspan class="muted"> · Routing</tspan></text><rect class="slower" x="828.6" y="1090" width="6.1" height="14" rx="2"/><text class="muted" x="839.7" y="1101">+7 %</text>
+<text class="end" x="1010" y="1101">7.6 µs</text>
+<text class="end" x="1090" y="1101">8.1 µs</text>
+<text class="end" x="1180" y="1101">4.2 KB</text>
+<text class="end" x="1260" y="1101">4.6 KB</text>
 <text class="end" x="430" y="1123">StaticConfigTrait::parseDsn()<tspan class="muted"> · Core</tspan></text><rect class="slower" x="828.6" y="1112" width="7.6" height="14" rx="2"/><text class="muted" x="841.1" y="1123">+9 %</text>
+<text class="end" x="1010" y="1123">1.6 µs</text>
+<text class="end" x="1090" y="1123">1.7 µs</text>
+<text class="end" x="1180" y="1123">4.0 KB</text>
+<text class="end" x="1260" y="1123">4.0 KB</text>
 <text class="end" x="430" y="1145">find: matching() belongsToMany<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1134" width="7.7" height="14" rx="2"/><text class="muted" x="841.3" y="1145">+9 %</text>
+<text class="end" x="1010" y="1145">172.8 µs</text>
+<text class="end" x="1090" y="1145">188.8 µs</text>
+<text class="end" x="1180" y="1145">144.7 KB</text>
+<text class="end" x="1260" y="1145">157.8 KB</text>
 <text class="end" x="430" y="1167">ErrorLogger: log exception<tspan class="muted"> · Error</tspan></text><rect class="slower" x="828.6" y="1156" width="7.9" height="14" rx="2"/><text class="muted" x="841.4" y="1167">+9 %</text>
+<text class="end" x="1010" y="1167">9.2 µs</text>
+<text class="end" x="1090" y="1167">10.1 µs</text>
+<text class="end" x="1180" y="1167">6.2 KB</text>
+<text class="end" x="1260" y="1167">6.6 KB</text>
 <text class="end" x="430" y="1189">Recipe: find 20 articles with Users + Tags<tspan class="muted"> · General</tspan></text><rect class="slower" x="828.6" y="1178" width="8.1" height="14" rx="2"/><text class="muted" x="841.7" y="1189">+10 %</text>
+<text class="end" x="1010" y="1189">420.6 µs</text>
+<text class="end" x="1090" y="1189">462.2 µs</text>
+<text class="end" x="1180" y="1189">263.6 KB</text>
+<text class="end" x="1260" y="1189">292.4 KB</text>
 <text class="end" x="430" y="1211">find: contain hasMany, 50 + 250 rows<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1200" width="8.5" height="14" rx="2"/><text class="muted" x="842.0" y="1211">+10 %</text>
+<text class="end" x="1010" y="1211">747.3 µs</text>
+<text class="end" x="1090" y="1211">820.8 µs</text>
+<text class="end" x="1180" y="1211">545.3 KB</text>
+<text class="end" x="1260" y="1211">597.5 KB</text>
 <text class="end" x="430" y="1233">parse static path<tspan class="muted"> · Routing</tspan></text><rect class="slower" x="828.6" y="1222" width="8.7" height="14" rx="2"/><text class="muted" x="842.3" y="1233">+10 %</text>
+<text class="end" x="1010" y="1233">5.5 µs</text>
+<text class="end" x="1090" y="1233">6.2 µs</text>
+<text class="end" x="1180" y="1233">4.2 KB</text>
+<text class="end" x="1260" y="1233">4.6 KB</text>
 <text class="end" x="430" y="1255">build validator with 7 fields<tspan class="muted"> · Validation</tspan></text><rect class="slower" x="828.6" y="1244" width="8.8" height="14" rx="2"/><text class="muted" x="842.3" y="1255">+10 %</text>
+<text class="end" x="1010" y="1255">23.6 µs</text>
+<text class="end" x="1090" y="1255">25.9 µs</text>
+<text class="end" x="1180" y="1255">8.9 KB</text>
+<text class="end" x="1260" y="1255">11.7 KB</text>
 <text class="end" x="430" y="1277">invoke action incl. paginate + JSON view<tspan class="muted"> · Controller</tspan></text><rect class="slower" x="828.6" y="1266" width="9.3" height="14" rx="2"/><text class="muted" x="842.9" y="1277">+11 %</text>
+<text class="end" x="1010" y="1277">875.3 µs</text>
+<text class="end" x="1090" y="1277">969.5 µs</text>
+<text class="end" x="1180" y="1277">381.9 KB</text>
+<text class="end" x="1260" y="1277">410.5 KB</text>
 <text class="end" x="430" y="1299">JsonView: serialize 20 entities<tspan class="muted"> · View</tspan></text><rect class="slower" x="828.6" y="1288" width="9.4" height="14" rx="2"/><text class="muted" x="843.0" y="1299">+11 %</text>
+<text class="end" x="1010" y="1299">246.5 µs</text>
+<text class="end" x="1090" y="1299">274.3 µs</text>
+<text class="end" x="1180" y="1299">65.1 KB</text>
+<text class="end" x="1260" y="1299">65.1 KB</text>
 <text class="end" x="430" y="1321">find: contain belongsTo, 50 rows<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1310" width="9.8" height="14" rx="2"/><text class="muted" x="843.4" y="1321">+12 %</text>
+<text class="end" x="1010" y="1321">307.0 µs</text>
+<text class="end" x="1090" y="1321">341.5 µs</text>
+<text class="end" x="1180" y="1321">277.2 KB</text>
+<text class="end" x="1260" y="1321">301.3 KB</text>
 <text class="end" x="430" y="1343">find: 100 entities, no associations<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1332" width="10.3" height="14" rx="2"/><text class="muted" x="843.9" y="1343">+12 %</text>
+<text class="end" x="1010" y="1343">286.3 µs</text>
+<text class="end" x="1090" y="1343">324.0 µs</text>
+<text class="end" x="1180" y="1343">273.7 KB</text>
+<text class="end" x="1260" y="1343">289.3 KB</text>
 <text class="end" x="430" y="1365">parse path with id<tspan class="muted"> · Routing</tspan></text><rect class="slower" x="828.6" y="1354" width="10.5" height="14" rx="2"/><text class="muted" x="844.1" y="1365">+13 %</text>
+<text class="end" x="1010" y="1365">6.0 µs</text>
+<text class="end" x="1090" y="1365">6.8 µs</text>
+<text class="end" x="1180" y="1365">4.2 KB</text>
+<text class="end" x="1260" y="1365">4.6 KB</text>
 <text class="end" x="430" y="1387">find('list')<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1376" width="11.2" height="14" rx="2"/><text class="muted" x="844.7" y="1387">+13 %</text>
+<text class="end" x="1010" y="1387">198.8 µs</text>
+<text class="end" x="1090" y="1387">223.4 µs</text>
+<text class="end" x="1180" y="1387">162.1 KB</text>
+<text class="end" x="1260" y="1387">177.7 KB</text>
 <text class="end" x="430" y="1409">find: contain belongsToMany, 50 + 150 rows<tspan class="muted"> · ORM</tspan></text><rect class="slower" x="828.6" y="1398" width="11.2" height="14" rx="2"/><text class="muted" x="844.8" y="1409">+13 %</text>
+<text class="end" x="1010" y="1409">619.9 µs</text>
+<text class="end" x="1090" y="1409">699.8 µs</text>
+<text class="end" x="1180" y="1409">498.7 KB</text>
+<text class="end" x="1260" y="1409">561.8 KB</text>
 <text class="end" x="430" y="1431">ControllerFactory: create + invoke action<tspan class="muted"> · Controller</tspan></text><rect class="slower" x="828.6" y="1420" width="13.3" height="14" rx="2"/><text class="muted" x="846.9" y="1431">+16 %</text>
+<text class="end" x="1010" y="1431">14.6 µs</text>
+<text class="end" x="1090" y="1431">16.9 µs</text>
+<text class="end" x="1180" y="1431">22.0 KB</text>
+<text class="end" x="1260" y="1431">22.5 KB</text>
 <text class="end" x="430" y="1453">entity: virtual field accessor × 20<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="1442" width="14.5" height="14" rx="2"/><text class="muted" x="848.1" y="1453">+18 %</text>
+<text class="end" x="1010" y="1453">5.2 µs</text>
+<text class="end" x="1090" y="1453">6.2 µs</text>
+<text class="end" x="1180" y="1453">32 B</text>
+<text class="end" x="1260" y="1453">32 B</text>
 <text class="end" x="430" y="1475">option parser: help text<tspan class="muted"> · Console</tspan></text><rect class="slower" x="828.6" y="1464" width="16.2" height="14" rx="2"/><text class="muted" x="849.8" y="1475">+20 %</text>
+<text class="end" x="1010" y="1475">10.3 µs</text>
+<text class="end" x="1090" y="1475">12.4 µs</text>
+<text class="end" x="1180" y="1475">7.3 KB</text>
+<text class="end" x="1260" y="1475">8.0 KB</text>
 <text class="end" x="430" y="1497">parse URI + modify<tspan class="muted"> · Http</tspan></text><rect class="slower" x="828.6" y="1486" width="22.0" height="14" rx="2"/><text class="muted" x="855.6" y="1497">+28 %</text>
+<text class="end" x="1010" y="1497">2.2 µs</text>
+<text class="end" x="1090" y="1497">2.8 µs</text>
+<text class="end" x="1180" y="1497">1.2 KB</text>
+<text class="end" x="1260" y="1497">2.6 KB</text>
 <text class="end" x="430" y="1519">Client: mocked GET, decode JSON<tspan class="muted"> · Http</tspan></text><rect class="slower" x="828.6" y="1508" width="37.6" height="14" rx="2"/><text class="muted" x="871.1" y="1519">+53 %</text>
+<text class="end" x="1010" y="1519">6.4 µs</text>
+<text class="end" x="1090" y="1519">9.8 µs</text>
+<text class="end" x="1180" y="1519">5.4 KB</text>
+<text class="end" x="1260" y="1519">6.0 KB</text>
 <text class="end" x="430" y="1541">hydrate 100 entities<tspan class="muted"> · Datasource</tspan></text><rect class="slower" x="828.6" y="1530" width="39.0" height="14" rx="2"/><text class="muted" x="872.6" y="1541">+55 %</text>
+<text class="end" x="1010" y="1541">38.0 µs</text>
+<text class="end" x="1090" y="1541">59.1 µs</text>
+<text class="end" x="1180" y="1541">92.2 KB</text>
+<text class="end" x="1260" y="1541">108.0 KB</text>
 </svg>

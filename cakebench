@@ -1,0 +1,60 @@
+#!/usr/bin/env bash
+# Entry point on the host. Needs only bash, git and Docker.
+#
+#   ./cakebench setup <target> <git ref>      export a CakePHP ref into targets/ and install it
+#   ./cakebench check [base] [compare]        verify that all subjects run and agree
+#   ./cakebench run <name> [base] [compare] [--rounds=N] [--filter=text]
+#   ./cakebench report <name>                 write results/<name>/README.md
+set -euo pipefail
+cd "$(dirname "$0")"
+IMAGE=cakebench:php8.5
+CAKEPHP_REPO=${CAKEPHP_REPO:-../../Org/cakephp}
+
+container() {
+    # Everything measured lives on a tmpfs; one dedicated core avoids migrations in the VM.
+    docker run --rm -i --cpuset-cpus="${CPUS:-2}" --tmpfs /work:exec,size=1g \
+        -e BENCH_WORK=/work -e BENCH_MACHINE="$(sysctl -n machdep.cpu.brand_string 2>/dev/null || uname -m)" \
+        -v "$PWD:/bench" "$IMAGE" bash -euc '
+            mkdir -p /work/bench /work/var
+            cp -r /bench/app /bench/bin /bench/src /bench/benchmarks /work/bench/
+            cp -r /bench/targets /work/targets
+            [[ $* == *--check* ]] || cp -r "/work/targets/$1" "/work/targets/$1-control"
+            for dir in /work/targets/*; do
+                var=/work/var/$(basename "$dir")
+                mkdir -p "$var"/{logs,locks,cache/models,cache/persistent}
+                php -r "(require \"/work/bench/app/seed.php\")(new PDO(\"sqlite:$var/bench.sqlite\"));"
+            done
+            cd /work/bench
+            exec php bin/run.php "$@"' cakebench "$@"
+}
+
+command=${1:-help}; shift || true
+case $command in
+setup)
+    target=$1 ref=$2
+    docker build -q -t "$IMAGE" docker >/dev/null
+    commit=$(git -C "$CAKEPHP_REPO" rev-parse "$ref^{commit}")
+    rm -rf "targets/$target"; mkdir -p "targets/$target"
+    git -C "$CAKEPHP_REPO" archive "$commit" | tar -x -C "targets/$target"
+    docker run --rm -v "$PWD/targets/$target:/app" -v "$PWD/bin:/tool:ro" -w /app -e COMPOSER_ROOT_VERSION="${target%%.*}.99.0" "$IMAGE" \
+        bash -euc 'composer update --no-dev --optimize-autoloader --no-interaction --quiet; php /tool/describe.php "$@"' \
+        setup "$ref" "$commit" "$(git -C "$CAKEPHP_REPO" log -1 --format=%cI "$commit")"
+    echo "$target: $ref @ $commit"
+    ;;
+check)
+    CPUS=${CPUS:-0-7} container "${1:-5.x}" "${2:-6.x}" --check "${@:3}"
+    ;;
+run)
+    name=$1; shift
+    mkdir -p "results/$name"
+    args=(); options=()
+    for arg in "$@"; do [[ $arg == --* ]] && options+=("$arg") || args+=("$arg"); done
+    container "${args[0]:-5.x}" "${args[1]:-6.x}" ${options[@]+"${options[@]}"} --out="/bench/results/$name/data.json"
+    ;;
+report)
+    docker run --rm -v "$PWD:/bench" "$IMAGE" php bin/report.php "$@"
+    ;;
+*)
+    sed -n '2,8p' "$0"
+    ;;
+esac

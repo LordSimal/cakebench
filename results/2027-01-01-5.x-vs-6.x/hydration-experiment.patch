@@ -1,0 +1,38 @@
+diff --git a/src/ORM/Entity.php b/src/ORM/Entity.php
+index 4d5d7bd..06466ec 100644
+--- a/src/ORM/Entity.php
++++ b/src/ORM/Entity.php
+@@ -28,6 +28,20 @@ class Entity implements EntityInterface, InvalidPropertyInterface
+ {
+     use EntityTrait;
+ 
++    private static array $mapped = [];
++
++    private static function hasMappedProperties(): bool
++    {
++        foreach ((new \ReflectionClass(static::class))->getProperties() as $property) {
++            $name = $property->getName();
++            if (!$property->isStatic() && $name !== 'mapped' && !isset(static::$restrictedProperties[$name])) {
++                return true;
++            }
++        }
++
++        return false;
++    }
++
+     /**
+      * Initializes the internal properties of this entity out of the
+      * keys in an array. The following list of options can be used:
+@@ -69,6 +83,12 @@ class Entity implements EntityInterface, InvalidPropertyInterface
+             if ($options['markClean'] && !$options['useSetters'] && !$options['guard']) {
+                 $this->setOriginalField(array_keys($properties));
+ 
++                if (!(self::$mapped[static::class] ??= static::hasMappedProperties())) {
++                    $this->dynamicFields = $properties;
++
++                    return;
++                }
++
+                 foreach ($properties as $field => $value) {
+                     $rp = static::getReflectionProperty($field);
+                     if ($rp) {

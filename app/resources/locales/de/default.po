@@ -1,0 +1,15 @@
+msgid ""
+msgstr ""
+"Content-Type: text/plain; charset=UTF-8\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Hello {0}"
+msgstr "Hallo {0}"
+
+msgid "{0} article"
+msgid_plural "{0} articles"
+msgstr[0] "{0} Artikel"
+msgstr[1] "{0} Artikel (Plural)"
